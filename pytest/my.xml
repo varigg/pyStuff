@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="1" skipped="0" tests="3" time="0.014" timestamp="2024-04-22T11:24:55.715350" hostname="Singularity"><testcase classname="test1" name="test_exception" time="0.000"><error message="failed on setup with &quot;KeyError: 'bad'&quot;">E   KeyError: 'bad'</error><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="test2" name="test_fail" time="0.001"><failure message="AssertionError: assert ['banana', 'apple'] == ['banana', 'apple', 'orange']&#10;  &#10;  Right contains one more item: 'orange'&#10;  Use -v to get more diff">E   AssertionError: assert ['banana', 'apple'] == ['banana', 'apple', 'orange']
+      
+      Right contains one more item: 'orange'
+      Use -v to get more diff</failure><system-out>--------------------------------- Captured Log ---------------------------------
+#x1B[31m#x1B[1mERROR   #x1B[0m root:test2.py:9 logging the error
+--------------------------------- Captured Out ---------------------------------
+some information about the test
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+context for error
+
+</system-err></testcase><testcase classname="test2" name="test_success" time="0.000"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+more output
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>
