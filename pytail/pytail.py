@@ -69,7 +69,7 @@ def tail_doubling(fname: str, window: int) -> list[str]:
 def tail_deque(fname: str, window: int) -> list[str]:
     """Read the file forwards, keeping only the last `window` lines in memory."""
     q: deque[str] = deque(maxlen=window)
-    with open(fname, "r") as f:
+    with open(fname) as f:
         # iterate the file object directly: a bounded deque over a line
         # iterator keeps memory at O(window) regardless of file size
         for line in f:
@@ -103,7 +103,7 @@ def main() -> None:
     try:
         lines = IMPLEMENTATIONS[args.impl](args.file, args.lines)
     except OSError as exc:
-        raise SystemExit(f"pytail: {exc}")
+        raise SystemExit(f"pytail: {exc}") from None
     print("\n".join(lines))
 
 

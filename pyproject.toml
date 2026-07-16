@@ -6,4 +6,15 @@ requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "ruff"]
+
+# Only pytail/ holds real tests; the files under pytest/ are deliberately
+# failing demos for the logging tutorial and run via their own pytest.ini.
+[tool.pytest.ini_options]
+testpaths = ["pytail"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "SIM", "UP"]
