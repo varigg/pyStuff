@@ -11,7 +11,7 @@ dev = ["pytest", "ruff"]
 # The files under pytest/ are deliberately failing demos for the logging
 # tutorial and run via their own pytest.ini, so they are not listed here.
 [tool.pytest.ini_options]
-testpaths = ["pytail", "stockprice", "trainschedule"]
+testpaths = ["pyecho", "pytail", "stockprice", "trainschedule"]
 
 [tool.ruff]
 line-length = 100

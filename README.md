@@ -38,6 +38,23 @@ $ uv run python pyshell/psh.py
 > exit
 ```
 
+## pyecho
+
+Two echo servers over raw sockets: a sequential one that serves a single
+client at a time, and a threaded one that overrides only the dispatch step
+to hand each connection its own handler thread. An interactive line client
+talks to either. The integration tests bind an ephemeral port and exercise
+a live server — including two concurrent clients against the threaded
+variant, which the sequential one would queue.
+
+```console
+$ uv run python pyecho/echo.py --threaded --port 9999
+$ uv run python pyecho/client.py --port 9999
+> hello
+hello
+> exit
+```
+
 ## stockprice
 
 A stock price tracker that accepts out-of-order updates and corrections
