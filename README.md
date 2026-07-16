@@ -38,6 +38,23 @@ $ uv run python pyshell/psh.py
 > exit
 ```
 
+## stockprice
+
+A stock price tracker that accepts out-of-order updates and corrections
+while keeping every operation fast: a dict is the source of truth, and twin
+heaps answer `maximum()`/`minimum()` with **lazy deletion** of entries that
+corrections have invalidated. Update is O(log n), current is O(1), and the
+extremes are O(log n) amortized. The tests include a randomized comparison
+against a naive model.
+
+## trainschedule
+
+Reachability in a train timetable where the position in each train's stop
+list is the time it calls there. Since a connection only exists if the
+train hasn't already left, the solution is a breadth-first search over
+**(station, arrival time) states** — a time-expanded graph — rather than
+over stations. The tests focus on connections that timing breaks.
+
 ## pytest
 
 Notes and examples on configuring pytest output and logging: how captured
