@@ -21,6 +21,10 @@ $ uv run python pytail/pytail.py -n 5 pytail/test.log
 $ uv run python pytail/pytail.py -n 5 --impl buffer pytail/test.log
 ```
 
+All three implementations are tested against a common reference across edge
+cases (empty files, missing trailing newlines, CRLF endings, files larger
+than the read buffer): `uv run pytest`.
+
 ## pyshell
 
 A minimal interactive shell built directly on the `fork`/`exec`/`waitpid`
@@ -39,7 +43,7 @@ $ uv run python pyshell/psh.py
 Notes and examples on configuring pytest output and logging: how captured
 stdout/stderr, the `logging` module, and traceback verbosity interact, and
 how to configure concise-by-default output that can be dialed up when
-diagnosing failures. Start with `Logging in PyTest.txt`; the test files are
+diagnosing failures. Start with [the tutorial](pytest/README.md); the test files are
 deliberately failing examples that demonstrate the different output channels
 (`my.xml` is the JUnit XML those runs produce).
 
