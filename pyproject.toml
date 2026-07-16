@@ -1,0 +1,9 @@
+[project]
+name = "pystuff"
+version = "0.1.0"
+description = "Python command line tools and experiments, kept as a learning showcase"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
